@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Nyay Sahayak — Understand your legal situation{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">GENERAL LEGAL INFORMATION &middot; INDIA &middot; FILE NO. 2026/AI-01</span>
+    <h1>When something goes wrong,<br>know what the law says <em>before</em> you act.</h1>
+    <p class="hero-lede">
+      Describe your situation in plain words. Nyay Sahayak explains the relevant Indian law
+      — under the current Bharatiya Nyaya Sanhita, consumer, tenancy, family, and labour statutes —
+      and lays out realistic next steps, in the order you'd find them in a case file.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('chat') }}" class="btn btn-primary">Start a consultation</a>
+      <a href="#topics" class="btn btn-ghost">Browse topics</a>
+    </div>
+  </div>
+  <div class="hero-seal" aria-hidden="true">
+    <div class="seal-badge">
+      <span>FOR</span>
+      <span>INFORMATION</span>
+      <span>ONLY</span>
+    </div>
+  </div>
+</section>
+
+<section id="topics" class="topics">
+  <div class="section-head">
+    <span class="eyebrow">CASE CATEGORIES</span>
+    <h2>What's this about?</h2>
+    <p>Pick the folder closest to your situation to jump into the assistant with relevant starter
+      questions — or just start typing on the consultation page.</p>
+  </div>
+
+  <div class="tab-grid">
+    {% for c in categories %}
+    <a class="file-tab" href="{{ url_for('chat', topic=c.id) }}">
+      <span class="tab-ribbon" aria-hidden="true"></span>
+      <span class="tab-index">{{ "%02d"|format(loop.index) }}</span>
+      <h3>{{ c.label }}</h3>
+      <p>{{ c.summary }}</p>
+      <span class="tab-open">Open file →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="emergency" class="emergency">
+  <div class="section-head">
+    <span class="eyebrow">KEEP THESE HANDY</span>
+    <h2>Emergency &amp; helpline numbers</h2>
+    <p>If you or someone else is in immediate danger, call <strong>112</strong> first — everything
+      else can wait.</p>
+  </div>
+
+  <div class="ledger">
+    <div class="ledger-row ledger-head">
+      <span>Service</span>
+      <span>Number</span>
+    </div>
+    {% for c in contacts %}
+    <div class="ledger-row">
+      <span>{{ c.name }}</span>
+      <span class="ledger-number">{{ c.number }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="cta-strip">
+  <h2>Not sure where to start? Just describe what happened.</h2>
+  <a href="{{ url_for('chat') }}" class="btn btn-primary">Open the consultation</a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Consultation — Nyay Sahayak{% endblock %}
+
+{% block content %}
+<section class="chat-page">
+
+  <aside class="chat-sidebar">
+    <div class="sidebar-block">
+      <span class="eyebrow">QUICK TOPICS</span>
+      <ul class="topic-list">
+        {% for c in categories %}
+        <li>
+          <button type="button" class="topic-btn {% if active_topic and active_topic.id == c.id %}active{% endif %}" data-topic="{{ c.id }}">
+            {{ c.label }}
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="sidebar-block" id="sample-questions">
+      <span class="eyebrow">TRY ASKING</span>
+      <ul class="sample-list" id="sample-list">
+        {% if active_topic %}
+          {% for q in active_topic.sample_questions %}
+          <li><button type="button" class="sample-q">{{ q }}</button></li>
+          {% endfor %}
+        {% else %}
+          <li><button type="button" class="sample-q">The police are refusing to file my FIR. What can I do?</button></li>
+          <li><button type="button" class="sample-q">My landlord won't return my security deposit.</button></li>
+          <li><button type="button" class="sample-q">I was scammed in an online payment fraud.</button></li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <div class="sidebar-block emergency-mini">
+      <span class="eyebrow">IN DANGER RIGHT NOW?</span>
+      <p>Call <strong>112</strong> (general) or <strong>1091</strong> (women's helpline) immediately.</p>
+    </div>
+  </aside>
+
+  <div class="chat-main">
+    <div class="chat-header">
+      <span class="tab-ribbon small" aria-hidden="true"></span>
+      <div>
+        <h1>Consultation register</h1>
+        <p>Describe your situation below. Answers are general legal information, not a substitute
+          for an advocate.</p>
+      </div>
+    </div>
+
+    <div class="chat-log" id="chat-log">
+      <div class="msg msg-assistant">
+        <span class="msg-tag">ENTRY 01 &middot; ASSISTANT</span>
+        <div class="msg-body">
+          Namaste 🙏 I'm Nyay Sahayak. Tell me what happened, in your own words — for example,
+          <em>"My employer hasn't paid my last salary,"</em> or <em>"Someone is threatening me
+          online."</em> I'll explain what the law says and what you can do next.
+        </div>
+      </div>
+    </div>
+
+    <form id="chat-form" class="chat-input-row" autocomplete="off">
+      <textarea id="chat-input" placeholder="Describe your situation…" rows="1" maxlength="4000" required></textarea>
+      <button type="submit" id="send-btn" class="btn btn-primary">Send</button>
+    </form>
+    <p class="input-hint">Nyay Sahayak can make mistakes. For urgent or high-stakes matters, verify
+      with a licensed advocate or your District Legal Services Authority.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.__ACTIVE_TOPIC__ = {{ (active_topic.id if active_topic else None) | tojson }};
+  window.__CATEGORIES__ = {{ categories | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

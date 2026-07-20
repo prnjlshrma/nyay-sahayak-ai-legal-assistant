@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Nyay Sahayak — AI Legal Assistant{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="tape-strip" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="brand-mark">⚖</span>
+      <span class="brand-text">
+        <span class="brand-name">Nyay Sahayak</span>
+        <span class="brand-sub">AI Legal Assistant &middot; India</span>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <a href="{{ url_for('index') }}#topics">Topics</a>
+      <a href="{{ url_for('index') }}#emergency">Emergency numbers</a>
+      <a class="nav-cta" href="{{ url_for('chat') }}">Start consultation</a>
+    </nav>
+  </div>
+</header>
+
+<div class="disclaimer-bar">
+  <span class="disclaimer-stamp">NOTICE</span>
+  <p>{{ disclaimer if disclaimer else "General legal information only — not a substitute for a licensed advocate." }}</p>
+</div>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <span class="brand-mark small">⚖</span>
+      <strong>Nyay Sahayak</strong> — built to help citizens understand their legal
+      options in plain language.
+    </div>
+    <div class="footer-links">
+      <a href="{{ url_for('index') }}#emergency">Emergency helplines</a>
+      <span>·</span>
+      <span>Free legal aid: <strong>15100</strong> (NALSA)</span>
+    </div>
+  </div>
+</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>
