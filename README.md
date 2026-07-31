@@ -31,15 +31,11 @@ Nyay Sahayak is an AI-powered legal assistant built using **Flask**, **Groq AI**
 
 ### Home Page
 
-```
 screenshots/home.png
-```
 
 ### Chat Page
 
-```
 screenshots/chat.png
-```
 
 ---
 
