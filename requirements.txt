@@ -1,3 +1,6 @@
 Flask==3.0.3
 groq>=0.31.0
+Flask-SQLAlchemy
+Flask-Migrate
+groq
 python-dotenv==1.0.1

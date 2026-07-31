@@ -406,3 +406,30 @@ a:focus-visible, button:focus-visible, textarea:focus-visible {
   html { scroll-behavior: auto; }
   .file-tab { transition: none; }
 }
+
+.msg-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    font-size: 0.85rem;
+}
+
+.msg-time {
+    color: #888;
+}
+
+.copy-btn {
+    background: transparent;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.copy-btn:hover {
+    background: #d4af37;
+    color: #111;
+}

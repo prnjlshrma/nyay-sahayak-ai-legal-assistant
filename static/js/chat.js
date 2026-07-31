@@ -9,6 +9,7 @@
 
   let entryCount = 1; // entry 01 is the assistant's opening message
   let history = []; // {role, content} sent to the server for context
+  let currentChatId = null;
   let inFlight = false;
 
   const CATEGORIES = window.__CATEGORIES__ || [];
@@ -69,28 +70,78 @@
 
   /* ---------- message rendering ---------- */
   function addMessage(role, content, { markdown = false } = {}) {
-    entryCount += 1;
-    const wrap = document.createElement("div");
-    wrap.className = "msg " + (role === "user" ? "msg-user" : "msg-assistant");
+  entryCount += 1;
 
-    const tag = document.createElement("span");
-    tag.className = "msg-tag";
-    tag.textContent = `ENTRY ${String(entryCount).padStart(2, "0")} · ${role === "user" ? "YOU" : "ASSISTANT"}`;
+  const wrap = document.createElement("div");
+  wrap.className = "msg " + (role === "user" ? "msg-user" : "msg-assistant");
 
-    const body = document.createElement("div");
-    body.className = "msg-body";
-    if (markdown) {
-      body.innerHTML = renderMarkdown(content);
-    } else {
-      body.textContent = content;
-    }
+  const tag = document.createElement("span");
+  tag.className = "msg-tag";
+  tag.textContent = `ENTRY ${String(entryCount).padStart(2, "0")} · ${
+    role === "user" ? "YOU" : "ASSISTANT"
+  }`;
 
-    wrap.appendChild(tag);
-    wrap.appendChild(body);
-    chatLog.appendChild(wrap);
-    chatLog.scrollTop = chatLog.scrollHeight;
-    return wrap;
+  const body = document.createElement("div");
+  body.className = "msg-body";
+
+  if (markdown) {
+    body.innerHTML = renderMarkdown(content);
+  } else {
+    body.textContent = content;
   }
+
+  wrap.appendChild(tag);
+  wrap.appendChild(body);
+
+  // Footer
+  const footer = document.createElement("div");
+  footer.className = "msg-footer";
+
+  // Timestamp
+  const time = document.createElement("span");
+  time.className = "msg-time";
+
+  time.textContent = new Date().toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  footer.appendChild(time);
+
+  // Copy button (assistant messages only)
+  if (role === "assistant") {
+    const copyBtn = document.createElement("button");
+
+    copyBtn.className = "copy-btn";
+    copyBtn.type = "button";
+    copyBtn.textContent = "📋 Copy";
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(content);
+
+        copyBtn.textContent = "✅ Copied";
+
+        setTimeout(() => {
+          copyBtn.textContent = "📋 Copy";
+        }, 2000);
+
+      } catch (err) {
+        console.error(err);
+      }
+    });
+
+    footer.appendChild(copyBtn);
+  }
+
+  wrap.appendChild(footer);
+
+  chatLog.appendChild(wrap);
+
+  chatLog.scrollTop = chatLog.scrollHeight;
+
+  return wrap;
+}
 
   function addTypingIndicator() {
     const wrap = document.createElement("div");
@@ -123,9 +174,10 @@
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, history: history.slice(0, -1) }),
+        body: JSON.stringify({ chat_id: currentChatId, message: text, history: history.slice(0, -1) }),
       });
       const data = await res.json();
+      currentChatId = data.chat_id;
       removeTypingIndicator();
 
       if (!res.ok) {

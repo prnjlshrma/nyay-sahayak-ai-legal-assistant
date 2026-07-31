@@ -4,16 +4,28 @@ __pycache__/
 *.pyo
 
 # Virtual Environment
-venv/
 .venv/
+venv/
+env/
 
-# Environment variables
+# Environment Variables
 .env
+
+# Database
+instance/
+*.db
+*.sqlite3
+
+# Flask
+.flaskenv
 
 # IDE
 .vscode/
 .idea/
 
-# OS files
+# OS
 .DS_Store
 Thumbs.db
+
+# Migrations cache
+migrations/__pycache__/

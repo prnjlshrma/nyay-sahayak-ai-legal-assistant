@@ -1,119 +1,312 @@
-# Nyay Sahayak — AI Legal Assistant (India)
+# ⚖️ Nyay Sahayak - AI Legal Assistant for India
 
-A Flask web app that helps people understand legal situations in plain
-language — what the law says, what rights they have, and what concrete
-steps to take — powered by Claude for the reasoning and explanations.
+![Python](https://img.shields.io/badge/Python-3.14-blue)
+![Flask](https://img.shields.io/badge/Flask-3.0-green)
+![SQLite](https://img.shields.io/badge/SQLite-Database-blue)
+![Groq](https://img.shields.io/badge/Groq-AI-orange)
+![License](https://img.shields.io/badge/Status-Under%20Development-yellow)
 
-> ⚠️ **This is a general-information tool, not a law firm.** It does not
-> replace a licensed advocate for anything serious or high-stakes. It
-> always points users to free legal aid (NALSA, 15100) and emergency
-> numbers where relevant.
+Nyay Sahayak is an AI-powered legal assistant built using **Flask**, **Groq AI**, and **SQLite**. It helps users understand Indian laws in simple language by providing legal information, rights, relevant laws, practical next steps, and emergency resources.
 
-## What it does
+> **Disclaimer:** This project provides general legal information for educational purposes only. It is **not a substitute for professional legal advice**. For legal representation or case-specific guidance, users should consult a licensed advocate.
 
-- **Landing page** with 8 common legal topic areas (Police & FIR, Women's
-  Safety, Consumer Rights, Tenant & Property, Employment, Cyber Crime,
-  Family Law, Criminal Law Basics) and a always-visible emergency helpline
-  register (police, women's helpline, cybercrime, child helpline, free
-  legal aid, etc.) that works even if the AI backend is unavailable.
-- **Chat consultation page** where a person describes their situation and
-  gets a structured answer: what's going on, the relevant law (with
-  section numbers), concrete next steps, documents to gather, who to
-  contact, relevant timelines, and when to actually hire a lawyer.
-- **Current legal framework**: the assistant is instructed to reason using
-  India's current criminal codes — the Bharatiya Nyaya Sanhita (BNS),
-  Bharatiya Nagarik Suraksha Sanhita (BNSS), and Bharatiya Sakshya
-  Adhiniyam (BSA), which replaced the IPC/CrPC/Evidence Act on 1 July
-  2024 — while still referencing the old IPC section numbers people
-  commonly search for.
+---
 
-## Project structure
+# ✨ Features
+
+- 🤖 AI-powered legal assistant for Indian law
+- ⚖️ Structured legal guidance in simple language
+- 📚 Covers major legal categories
+- 🚔 Emergency legal helpline information
+- 💬 Modern chat interface
+- 📝 Markdown formatted AI responses
+- 📋 One-click copy response button
+- 💾 SQLite database integration
+- 🗂 Persistent chat architecture (currently under development)
+- 📱 Responsive user interface
+
+---
+
+# 📸 Screenshots
+
+### Home Page
+
+```
+screenshots/home.png
+```
+
+### Chat Page
+
+```
+screenshots/chat.png
+```
+
+---
+
+# 🛠 Tech Stack
+
+## Frontend
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+
+## Backend
+
+- Python 3
+- Flask
+- SQLAlchemy
+- Flask-Migrate
+
+## Database
+
+- SQLite
+
+## AI
+
+- Groq API
+- Llama 3.3 70B Versatile
+
+## Tools
+
+- Git
+- GitHub
+- VS Code
+
+---
+
+# 📂 Project Structure
 
 ```
 legal-assistant/
-├── app.py              # Flask routes
-├── config.py            # env-based configuration
-├── ai_client.py          # Claude API call + the legal-assistant system prompt
-├── legal_data.py          # topic categories, sample questions, emergency numbers
-├── requirements.txt
-├── .env.example
+│
+├── ai/
+│   ├── client.py
+│   └── prompts.py
+│
+├── data/
+│   └── legal_data.py
+│
+├── models/
+│   ├── __init__.py
+│   ├── chat.py
+│   └── message.py
+│
+├── services/
+│   ├── __init__.py
+│   └── chat_service.py
+│
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
 ├── templates/
 │   ├── base.html
 │   ├── index.html
 │   ├── chat.html
 │   └── 404.html
-└── static/
-    ├── css/style.css
-    └── js/chat.js
+│
+├── migrations/
+│
+├── database.py
+├── config.py
+├── app.py
+├── requirements.txt
+├── .env.example
+└── README.md
 ```
 
-## Setup
+---
 
-1. **Install dependencies** (Python 3.10+ recommended):
-   ```bash
-   pip install -r requirements.txt
-   ```
+# ⚙️ Installation
 
-2. **Configure your API key**:
-   ```bash
-   cp .env.example .env
-   ```
-   Open `.env` and set `ANTHROPIC_API_KEY` to a key from
-   https://console.anthropic.com/. Optionally change `CLAUDE_MODEL`
-   (defaults to `claude-sonnet-5`) and `FLASK_SECRET_KEY`.
+## 1. Clone the repository
 
-3. **Run it**:
-   ```bash
-   python app.py
-   ```
-   Then open http://localhost:5000 in your browser.
+```bash
+git clone https://github.com/your-username/nyay-sahayak-ai-legal-assistant.git
+```
 
-   Without an API key set, the site still works — the landing page,
-   topic guides, and emergency numbers are all static — but the chat
-   will show a message asking you to configure the key instead of an
-   AI answer.
+```bash
+cd nyay-sahayak-ai-legal-assistant
+```
 
-## How the AI behaves
+---
 
-The full behavior contract lives in `ai_client.py` (`SYSTEM_PROMPT`). In short, it's told to:
+## 2. Create a virtual environment
 
-- Structure answers as: situation summary → relevant law → what you can
-  do right now → evidence to gather → where to go/who to contact →
-  timelines → when to get a lawyer.
-- Lead with emergency numbers first if someone describes an active
-  danger (violence, threats, abuse).
-- Cite current BNS/BNSS/BSA sections and note the old IPC/CrPC
-  equivalents alongside them.
-- Never claim to be a licensed advocate or give a definitive verdict on
-  someone's specific case — it explicitly recommends free legal aid
-  (NALSA / District Legal Services Authority, 15100) or a private lawyer
-  when a situation actually calls for one.
-- Refuse to help anyone evade the law, destroy evidence, or intimidate
-  another person.
+Windows
 
-You can tune tone, structure, or scope by editing that one prompt.
+```bash
+python -m venv .venv
+```
 
-## Extending it
+```bash
+.venv\Scripts\activate
+```
 
-Some natural next steps if you want to take this further:
+Mac/Linux
 
-- **Persistence**: store conversations per user (e.g. with Flask-Login +
-  a database) instead of the current stateless, client-held history.
-- **State-specific detail**: rent control, land records, and some labour
-  rules vary by state — you could add a state selector and pass it into
-  the system prompt.
-- **Document templates**: generate draft complaint letters, RTI
-  applications, or consumer complaint drafts as a follow-up action.
-- **Lawyer/DLSA directory**: integrate a real directory API so "where to
-  go" can return an actual nearby office instead of just a helpline
-  number.
-- **Rate limiting / abuse protection**: add per-IP rate limiting on
-  `/api/chat` before deploying publicly, since each message is a paid
-  API call.
+```bash
+python3 -m venv .venv
+```
 
-## Disclaimer
+```bash
+source .venv/bin/activate
+```
 
-This tool provides general legal information about Indian law for
-educational purposes. It is not a substitute for advice from a licensed
-advocate who can review the specific facts of a case. Laws referenced
-may change; verify anything time-sensitive or high-stakes independently.
+---
+
+## 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 4. Configure environment variables
+
+Create a `.env` file.
+
+Example:
+
+```env
+SECRET_KEY=your_secret_key
+
+GROQ_API_KEY=your_groq_api_key
+
+MODEL=llama-3.3-70b-versatile
+
+DATABASE_URL=sqlite:///legal_assistant.db
+
+DEBUG=True
+
+MAX_HISTORY_TURNS=10
+
+MAX_MESSAGE_LENGTH=4000
+```
+
+---
+
+## 5. Initialize the database
+
+```bash
+flask db upgrade
+```
+
+---
+
+## 6. Run the application
+
+```bash
+python app.py
+```
+
+Visit
+
+```
+http://127.0.0.1:5000
+```
+
+---
+
+# 📚 Legal Categories
+
+The assistant currently supports guidance on:
+
+- Police & FIR
+- Women's Safety
+- Consumer Rights
+- Tenant & Property
+- Employment Law
+- Cyber Crime
+- Family Law
+- Criminal Law Basics
+
+---
+
+# 🤖 How the AI Works
+
+The AI is guided using a carefully designed system prompt that instructs it to:
+
+- Explain legal concepts in simple language.
+- Use the latest Indian legal framework (BNS, BNSS, BSA).
+- Mention relevant legal sections whenever applicable.
+- Suggest practical next steps.
+- Recommend evidence or documents to collect.
+- Provide emergency helplines when required.
+- Encourage consulting a lawyer for high-risk situations.
+- Refuse requests that promote illegal activities.
+
+---
+
+# 💾 Database
+
+The project currently uses **SQLite** with SQLAlchemy ORM.
+
+Current database structure:
+
+```
+Chat
+│
+└── Message
+```
+
+Each chat contains multiple messages using a one-to-many relationship.
+
+---
+
+# 🚀 Roadmap
+
+Upcoming features include:
+
+- User Authentication
+- Chat History Sidebar
+- Continue Previous Conversations
+- Delete Chat
+- Rename Chat
+- Search Chats
+- AI Generated Chat Titles
+- PDF Export
+- Bookmark Important Responses
+- PostgreSQL Support
+- Cloud Deployment
+
+---
+
+# 🧠 What I Learned
+
+While building this project, I practiced:
+
+- Flask application development
+- REST API development
+- SQLAlchemy ORM
+- Database relationships
+- AI API integration
+- Prompt Engineering
+- JavaScript Fetch API
+- Frontend & Backend integration
+- Environment variable management
+- Project architecture using Service Layer
+- Git & GitHub workflow
+
+---
+
+# 📄 Disclaimer
+
+Nyay Sahayak is an educational project intended to provide general legal information related to Indian law.
+
+It is **not** a law firm and **does not provide legal advice**. Users should consult a qualified legal professional for advice regarding their specific circumstances.
+
+---
+
+# 👨‍💻 Author
+
+**Pranjal Sharma**
+
+B.Tech CSE (AI)
+
+Python | Flask | AI | Full Stack Development
+
+GitHub: https://github.com/prnjlshrma

@@ -23,3 +23,6 @@ class Config:
 
     MAX_MESSAGE_LENGTH = 3000
     MAX_HISTORY_TURNS = 10
+
+    SQLALCHEMY_DATABASE_URI = "sqlite:///legal_assistant.db"
+    SQLALCHEMY_TRACK_MODIFICATIONS = False

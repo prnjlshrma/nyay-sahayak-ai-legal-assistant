@@ -8,14 +8,21 @@ Routes:
   GET  /api/emergency       JSON of emergency helpline numbers
 """
 
+from services.chat_service import process_chat, get_all_chats
 from flask import Flask, render_template, request, jsonify
-
+import models
 from config import Config
-from ai.client import get_legal_response
 from data.legal_data import CATEGORIES, EMERGENCY_CONTACTS, DISCLAIMER, get_category
+from database import db
+from flask_migrate import Migrate
+
 
 app = Flask(__name__)
 app.config.from_object(Config)
+
+
+db.init_app(app)
+migrate = Migrate(app, db)
 
 
 @app.route("/")
@@ -44,23 +51,41 @@ def chat():
 @app.route("/api/chat", methods=["POST"])
 def api_chat():
     data = request.get_json(silent=True) or {}
+
+    chat_id = data.get("chat_id")
     message = (data.get("message") or "").strip()
     history = data.get("history") or []
 
     if not message:
         return jsonify({"error": "Message cannot be empty."}), 400
+
     if len(message) > Config.MAX_MESSAGE_LENGTH:
         return jsonify({"error": "Message is too long."}), 400
 
-    # Basic sanitation of history shape — only keep well-formed turns
+    # Keep only valid conversation history
     clean_history = [
-        {"role": turn.get("role"), "content": turn.get("content", "")}
+        {
+            "role": turn.get("role"),
+            "content": turn.get("content")
+        }
         for turn in history
-        if isinstance(turn, dict) and turn.get("role") in ("user", "assistant") and turn.get("content")
+        if isinstance(turn, dict)
+        and turn.get("role") in ("user", "assistant")
+        and turn.get("content")
     ]
 
-    reply = get_legal_response(message, clean_history)
-    return jsonify({"reply": reply})
+    result = process_chat(
+        chat_id=chat_id,
+        message=message,
+        history=clean_history
+    )
+
+    return jsonify(result)
+
+
+@app.route("/api/chats", methods=["GET"])
+def get_chats():
+    return jsonify(get_all_chats())
 
 
 @app.route("/api/emergency")
