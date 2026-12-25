@@ -289,6 +289,18 @@ While building this project, I practiced:
 
 ---
 
+## 🚀 Live Demo
+
+**Try Nyay Sahayak here:** [Nyay Sahayak - AI Legal Assistant](https://nyay-sahayak-ai-legal-assistant-5gjm.onrender.com/)
+
+Nyay Sahayak is an AI-powered legal information assistant designed to help users understand general legal topics and access relevant information.
+
+**Tech Stack:** Python · Flask · Groq API · SQLAlchemy · SQLite
+
+**Source Code:** [GitHub Repository](https://github.com/prnjlshrma/nyay-sahayak-ai-legal-assistant)
+
+---
+
 # 📄 Disclaimer
 
 Nyay Sahayak is an educational project intended to provide general legal information related to Indian law.
