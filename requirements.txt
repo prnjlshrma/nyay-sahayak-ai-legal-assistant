@@ -4,3 +4,4 @@ Flask-SQLAlchemy
 Flask-Migrate
 groq
 python-dotenv==1.0.1
+gunicorn
