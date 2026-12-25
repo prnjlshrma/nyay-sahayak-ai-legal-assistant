@@ -18,7 +18,7 @@ class Config:
 
     MODEL = os.getenv(
         "MODEL",
-        "llama-3.3-70b-versatile"
+        "openai/gpt-oss-120b"
     )
 
     MAX_MESSAGE_LENGTH = 3000

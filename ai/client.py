@@ -1,12 +1,8 @@
-"""
-Wraps calls to the Anthropic API and encodes the "legal persona" of the
-assistant: how it should structure answers, what law it should reference,
-and the safety/scope boundaries it must respect.
-"""
 
 from config import Config
 from groq import Groq
 from ai.prompts import SYSTEM_PROMPT
+
 
 client = None
 
@@ -16,11 +12,8 @@ if Config.GROQ_API_KEY:
 
 def get_legal_response(message: str, history: list[dict]) -> str:
 
-    if not Config.GROQ_API_KEY:
-        return (
-            "⚠️ GROQ_API_KEY is missing. "
-            "Please configure your .env file."
-        )
+    if not Config.GROQ_API_KEY or client is None:
+        raise RuntimeError("GROQ_API_KEY is missing. Check your .env file.")
 
     messages = [
         {
@@ -41,7 +34,6 @@ def get_legal_response(message: str, history: list[dict]) -> str:
     )
 
     try:
-
         response = client.chat.completions.create(
             model=Config.MODEL,
             messages=messages,
@@ -49,16 +41,13 @@ def get_legal_response(message: str, history: list[dict]) -> str:
             max_completion_tokens=1400
         )
 
-        return (
-        response.choices[0].message.content
-        or "I couldn't generate a legal response. Please try again."
-        )
+        reply = response.choices[0].message.content
+
+        if not reply:
+            raise RuntimeError("Groq returned an empty response.")
+
+        return reply
 
     except Exception as e:
-
-        print(f"Groq Error: {e}")
-
-        return (
-            "⚠️ Unable to generate a response. "
-            "Please try again."
-        )
+        print(f"Groq API Error: {type(e).__name__}: {e}")
+        raise RuntimeError("Unable to generate an AI response.") from e
